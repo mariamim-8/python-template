@@ -1,22 +1,12 @@
-"""Measure the execution time of a function."""
-
-import time
-
-
-def running_2000(f, *args, **kwargs):
-    """Return the execution time of a function in seconds."""
-    start = time.perf_counter()
-
-    f(*args, **kwargs)
-
-    end = time.perf_counter()
-
-    return end - start
+def count_words(text):
+    """Return a dictionary: each word in the text and its length."""
+    clean_text = "".join(
+        char for char in text if char.isalpha() or char in " \n"
+    )
+    words = clean_text.lower().split()
+    return {word: len(word) for word in words}
 
 
 if __name__ == "__main__":
-    print(running_2000(print, "Hello"))
-
-    print(running_2000(zip, [1, 2, 3], [4, 5, 6]))
-
-    print(running_2000("Hi {name}".format, name="Bug"))
+    assert count_words(text) == expected_result
+    print("All good!")

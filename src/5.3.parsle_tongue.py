@@ -1,27 +1,31 @@
-"""Extract secret messages from a binary file."""
+"""Find the secret messages hidden in a binary file."""
+
+LETTERS = "abcdefghijklmnopqrstuvwxyz"
 
 
 def parsle_tongue(file_path):
-    """Yield hidden messages from the file."""
+    """Return the hidden messages: 5+ lowercase letters ending with !"""
+    messages = []
     message = ""
 
     with open(file_path, "rb") as file:
-        while True:
-            byte = file.read(1)
+        byte = file.read(1)
 
-            if not byte:
-                break
+        while byte:
+            char = byte.decode("latin-1")
 
-            if b"a" <= byte <= b"z":
-                message += byte.decode("ascii")
-            elif byte == b"!":
-                if len(message) >= 5:
-                    yield message + "!"
+            if char in LETTERS:
+                message += char
+            elif char == "!" and len(message) >= 5:
+                messages.append(message + "!")
                 message = ""
             else:
                 message = ""
 
+            byte = file.read(1)
+
+    return messages
+
 
 if __name__ == "__main__":
-    for secret in parsle_tongue("resources/logo.jpg"):
-        print(secret)
+    print(parsle_tongue("resources/logo.jpg"))

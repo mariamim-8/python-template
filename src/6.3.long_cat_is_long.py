@@ -1,14 +1,13 @@
-"""Create a dictionary of word lengths."""
+"""Count the length of every word in a text."""
 
 
-def long_cat_is_long(text):
-    """Return a dictionary containing words and their lengths."""
+def count_words(text: str) -> dict[str, int]:
+    """Return a dictionary: each word in the text and its length."""
     clean_text = "".join(
-        char for char in text.lower()
-        if char.isalpha() or char.isspace()
+        char for char in text if char.isalpha() or char.isspace()
     )
-
-    return {word: len(word) for word in clean_text.split()}
+    words = clean_text.lower().split()
+    return {word: len(word) for word in words}
 
 
 if __name__ == "__main__":
@@ -21,4 +20,16 @@ if __name__ == "__main__":
     The only difference is that there is no cat.
     """
 
-    print(long_cat_is_long(text))
+    expected_result = {
+        'you': 3, 'see': 3, 'wire': 4, 'telegraph': 9, 'is': 2, 'a': 1,
+        'kind': 4, 'of': 2, 'very': 4, 'long': 4, 'cat': 3, 'pull': 4,
+        'his': 3, 'tail': 4, 'in': 2, 'new': 3, 'york': 4, 'and': 3,
+        'head': 4, 'meowing': 7, 'los': 3, 'angeles': 7, 'do': 2,
+        'understand': 10, 'this': 4, 'radio': 5, 'operates': 8,
+        'exactly': 7, 'the': 3, 'same': 4, 'way': 3, 'send': 4,
+        'signals': 7, 'here': 4, 'they': 4, 'receive': 7, 'them': 4,
+        'there': 5, 'only': 4, 'difference': 10, 'that': 4, 'no': 2,
+    }
+
+    assert count_words(text) == expected_result
+    print("All good!")

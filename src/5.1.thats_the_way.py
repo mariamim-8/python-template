@@ -2,7 +2,6 @@
 
 import os
 
-
 def thats_the_way(directory):
     """Return files starting with deep."""
     return [
@@ -11,7 +10,6 @@ def thats_the_way(directory):
         if filename.startswith("deep")
         and os.path.isfile(os.path.join(directory, filename))
     ]
-
 
 if __name__ == "__main__":
     path = input("Enter directory path: ")

@@ -1,31 +1,24 @@
-"""Interleave elements from multiple iterables."""
+"""Mix the items of several iterables together."""
 
 
-def generator_interleaves(*iterables):
-    """Yield elements from iterables in alternating order."""
-    iterators = [iter(item) for item in iterables]
+def interleave(*iterables):
+    """Return a list with the items of the iterables, one from each in turn."""
+    result = []
 
-    while iterators:
-        active_iterators = []
+    for items in zip(*iterables):
+        for item in items:
+            result.append(item)
 
-        for iterator in iterators:
-            try:
-                yield next(iterator)
-                active_iterators.append(iterator)
-            except StopIteration:
-                continue
-
-        iterators = active_iterators
+    return result
 
 
-def interleaves(*iterables):
-    """Return a list of interleaved elements."""
-    return list(generator_interleaves(*iterables))
+def interleave_generator(*iterables):
+    """Yield the items of the iterables, one from each in turn."""
+    for items in zip(*iterables):
+        for item in items:
+            yield item
 
 
 if __name__ == "__main__":
-    print(interleaves("abc", [1, 2, 3], ("!", "@", "#")))
-
-    print(list(generator_interleaves(
-        "abc", [1, 2, 3], ("!", "@", "#")
-    )))
+    print(interleave("abc", [1, 2, 3], ("!", "@", "#")))
+    print(list(interleave_generator("abc", [1, 2, 3], ("!", "@", "#"))))
